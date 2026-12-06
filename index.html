@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Basic settings for the page -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Libi Rozmarin Hanuka | Animation Portfolio</title>
+
+  <!-- The little picture in the browser tab (the "favicon"), and the icon for phone home screens -->
+  <link rel="icon" type="image/png" sizes="32x32" href="images/icon-32.png">
+  <link rel="apple-touch-icon" href="images/icon-180.png">
+
+  <!-- Loads Nunito, the easy-to-read font for normal text (free from Google Fonts) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&display=swap">
+
+  <!-- Loads the heading font early, so it shows up faster -->
+  <link rel="preload" href="fonts/basteleur-bold.woff2" as="font" type="font/woff2" crossorigin>
+
+  <!-- Connects the stylesheet (how the page looks) -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ========== WELCOME SCREEN (the first and only thing you see) ========== -->
+  <header class="hero" id="home">
+    <h1>Libi Rozmarin Hanuka</h1>
+
+    <!-- The tree mascot, drawn in ink in Libi's sketchbook -->
+    <img class="mascot" src="images/tree-mascot.png" fetchpriority="high" width="800" height="624"
+         alt="Ink drawing of a big, twisting tree with leafy branches, from Libi's sketchbook">
+
+    <!-- The option buttons: each one jumps to a part of the page -->
+    <nav class="hero-options" aria-label="Choose where to go">
+      <a class="option option-main" href="#reel">Watch my reel</a>
+      <a class="option" href="#art">Art References</a>
+      <a class="option" href="#about">About</a>
+      <a class="option" href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <!-- ========== NAVIGATION BAR ==========
+       Hidden while the welcome screen shows, then slides in at the top (see js/main.js). -->
+  <div class="site-header menu-hidden">
+    <nav aria-label="Main menu">
+      <a href="#home">Home</a>
+      <a href="#reel">Reel</a>
+      <a href="#art">Art</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+
+  <main>
+
+    <!-- ========== SECTION 1: REEL ========== -->
+    <section id="reel">
+      <h2>Reel</h2>
+      <p class="intro">Just a bunch of drawings pretending to be alive</p>
+
+      <div class="video-grid">
+
+        <!-- A YouTube video. It only loads the real player when someone clicks,
+             so the page stays fast (see js/main.js).
+             To add another video: copy this whole <figure> ... </figure> block
+             and change the video ID (b-KFgQzfkAA) in all 3 places. -->
+        <figure class="art-card">
+          <div class="video" data-youtube="b-KFgQzfkAA">
+            <button class="video-play" type="button" aria-label="Play video: Shmil the cat">
+              <img src="https://i.ytimg.com/vi/b-KFgQzfkAA/hqdefault.jpg" width="480" height="360"
+                   loading="lazy" alt="" onerror="this.remove()">
+              <span class="play-icon" aria-hidden="true"></span>
+            </button>
+          </div>
+          <figcaption>
+            Shmil the cat, second year animation. ·
+            <a href="https://youtu.be/b-KFgQzfkAA">Watch on YouTube</a>
+          </figcaption>
+        </figure>
+
+        <!-- A short video file kept on the site itself (in the "videos" folder).
+             It plays on a loop, with no sound, once you scroll to it (see js/main.js). -->
+        <figure class="art-card">
+          <video src="videos/animatic-loop.mp4" poster="videos/animatic-loop-poster.webp"
+                 width="1024" height="576" muted loop playsinline controls preload="none"
+                 data-autoloop
+                 aria-label="Black-and-white sketchy animatic loop of a curly-haired character"></video>
+          <figcaption>Animatic practice "loop", third year.</figcaption>
+        </figure>
+
+        <!-- EMPTY SPOT for a future video. Replace it with a video card when it's ready. -->
+        <div class="reel-placeholder">
+          <p class="reel-label">More videos coming soon</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========== SECTION 2: ART REFERENCES (Libi's drawings, to show Libi's style) ========== -->
+    <section id="art">
+      <h2>Art References</h2>
+
+      <!-- The gallery. To add a new piece: copy one <figure> ... </figure> block,
+           change the picture file, the alt text and the caption. -->
+      <div class="gallery">
+
+        <figure class="art-card">
+          <img src="images/art-portrait.webp" width="692" height="713" loading="lazy"
+               alt="Painted portrait of a man with short grey hair and a beard, looking down with a small smile, in warm brown and orange paint">
+          <figcaption>Oil painting, second-year project</figcaption>
+        </figure>
+
+        <figure class="art-card">
+          <img src="images/art-underwater-set.webp" width="760" height="900" loading="lazy"
+               alt="Handmade miniature underwater set: a painted turquoise sea backdrop with small fish and a plant, a round pale tub, and a small figure lying on a wooden floor">
+          <figcaption>2nd Year Project – Set Design</figcaption>
+        </figure>
+
+        <figure class="art-card">
+          <img src="images/art-glass-painting.webp" width="720" height="975" loading="lazy"
+               alt="Painting of a tall glass with green, white and pink layers and a small white cow floating inside, on a blue-and-white patterned cloth against a starry dark blue background">
+          <figcaption>Oil painting, second-year final project</figcaption>
+        </figure>
+
+        <figure class="art-card">
+          <img src="images/art-ghost-forest.webp" width="800" height="898" loading="lazy"
+               alt="Illustration of a little ghost in a white sheet and brown boots, sitting in an autumn forest with tall brown trees, long shadows and orange flowers">
+          <figcaption>Digital painting</figcaption>
+        </figure>
+
+      </div>
+    </section>
+
+    <!-- ========== SECTION 3: ABOUT ========== -->
+    <section id="about">
+      <h2>About</h2>
+      <!-- Bio and photo will go here (Task 8) -->
+    </section>
+
+    <!-- ========== SECTION 4: CONTACT ========== -->
+    <section id="contact">
+      <h2>Contact</h2>
+      <!-- Email and social links will go here (Task 9) -->
+    </section>
+
+  </main>
+
+  <!-- ========== FOOTER (very bottom of the page) ========== -->
+  <footer class="site-footer">
+    <p>
+      Headings are set in
+      <a href="https://velvetyne.fr/fonts/basteleur/">Basteleur</a>
+      by <a href="https://keussel.studio">Keussel</a>,
+      published by <a href="https://velvetyne.fr">Velvetyne</a>
+      under the SIL Open Font License.
+    </p>
+  </footer>
+
+  <!-- Connects the JavaScript file. It's at the bottom so the page shows up first. -->
+  <script src="js/main.js"></script>
+</body>
+</html>

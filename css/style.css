@@ -1,0 +1,449 @@
+/* All the styles (colors, fonts, layout) for the portfolio live here. */
+
+/* ---------- Fonts ---------- */
+
+/* Basteleur by Keussel (Velvetyne), free under the SIL Open Font License.
+   The font files live in the "fonts" folder. */
+@font-face {
+  font-family: "Basteleur";
+  src: url("../fonts/basteleur-bold.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap; /* show text straight away, swap in the font when it's ready */
+}
+
+@font-face {
+  font-family: "Basteleur";
+  src: url("../fonts/basteleur-moonlight.woff2") format("woff2");
+  font-weight: 300;
+  font-display: swap;
+}
+
+/* ---------- Colours and fonts (change them here, they update everywhere) ---------- */
+:root {
+  --paper:   #B5C7D3;  /* Pantone 13-4308 Baby Blue: background */
+  --ink:     #3B3A36;  /* soft charcoal: all text */
+  --sage:    #9AA58B;  /* dusty sage: shapes and borders only */
+  --rose:    #C9A39A;  /* faded rose: shapes and borders only */
+  --mustard: #C8A95B;  /* muted mustard: shapes and borders only */
+  --butter:  #FDF4CB;  /* Pear Sorbet, a tiny bit brighter: headings, ALWAYS with the charcoal outline */
+
+  --heading-color: var(--butter);
+
+  --font-heading: "Basteleur", Georgia, serif;
+  --font-body: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --page-width: 1100px;  /* the content never gets wider than this */
+}
+
+/* ---------- Whole page ---------- */
+
+/* Makes widths easier to work out (padding is counted inside the width) */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0; /* removes the thin white gap browsers add around the page */
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+/* Headings use the fun font */
+h1,
+h2,
+h3 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  color: var(--heading-color);
+  letter-spacing: -0.02em; /* letters a little closer together */
+  line-height: 1.1;
+  margin: 0 0 16px;
+}
+
+/* "Sticker" headings: a charcoal outline around the yellow letters,
+   plus a little drop shadow. The outline is what makes yellow readable. */
+h1,
+h2,
+h3,
+.reel-placeholder .reel-label {
+  color: var(--heading-color);
+  text-shadow:
+    -2px -2px 0 var(--ink),   /* these 8 shadows draw the outline... */
+     2px -2px 0 var(--ink),
+    -2px  2px 0 var(--ink),
+     2px  2px 0 var(--ink),
+     0   -2px 0 var(--ink),
+     0    2px 0 var(--ink),
+    -2px  0   0 var(--ink),
+     2px  0   0 var(--ink),
+     4px  4px 0 var(--ink);   /* ...and this one is the drop shadow */
+}
+
+h1 {
+  font-size: clamp(40px, 9vw, 76px); /* grows with the screen: 40px on phones, up to 76px */
+}
+
+h2 {
+  font-size: clamp(32px, 6vw, 48px);
+}
+
+/* Links are ink-coloured and underlined so they're easy to spot */
+a {
+  color: var(--ink);
+}
+
+/* A clear outline when someone uses the Tab key (keyboard users) */
+a:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ---------- Welcome screen (name + tree mascot + option buttons) ---------- */
+
+/* Fills the whole screen, with everything stacked in the middle */
+.hero {
+  min-height: 100vh;   /* older browsers */
+  min-height: 100svh;  /* exactly one screen tall, even on phones */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 24px 20px;
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: clamp(42px, 9vw, 96px);
+  margin: 0;
+}
+
+/* The tree: as big as possible, but small enough that the buttons still fit on screen */
+.mascot {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: min(100%, 620px);
+  max-height: 48svh;
+}
+
+/* The option buttons sit in a row and wrap onto 2 lines on small phones */
+.hero-options {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+/* Each option looks like a rounded button: yellow inside, charcoal outline */
+.option {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 18px;
+  text-decoration: none;
+  color: var(--ink);
+  background: var(--butter);
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  padding: 10px 22px;
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+}
+
+/* When you point at a button, it lifts up a little */
+.option:hover {
+  transform: translateY(-2px);
+}
+
+/* "Watch my reel" is the most important button, so it's a bit bigger */
+.option-main {
+  font-size: 21px;
+  padding: 12px 28px;
+}
+
+/* On short screens (small phones), shrink things so everything still fits on one screen */
+@media (max-height: 700px) {
+  .hero {
+    gap: 8px;
+    padding: 16px;
+  }
+  .hero h1 {
+    font-size: clamp(34px, 8vw, 64px);
+  }
+  .mascot {
+    max-height: 36svh;
+  }
+  .hero-options {
+    gap: 8px;
+  }
+  .option,
+  .option-main {
+    font-size: 16px;
+    padding: 8px 16px;
+    min-height: 44px;
+  }
+}
+
+/* ---------- Navigation bar ---------- */
+
+/* The menu is pinned to the top of the screen */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10; /* stays on top of everything else */
+  background: var(--paper);
+  border-bottom: 2px solid var(--ink);
+  transition: transform 0.3s ease;
+}
+
+/* While the welcome screen is showing, the menu hides above the top of the screen.
+   js/main.js adds or removes the "menu-hidden" class as you scroll. */
+.site-header.menu-hidden {
+  transform: translateY(-100%);
+  visibility: hidden;
+}
+
+/* People who turn off animations in their settings get no sliding */
+@media (prefers-reduced-motion: reduce) {
+  .site-header {
+    transition: none;
+  }
+}
+
+/* Lines the links up in a row, centred, and lets them wrap neatly if needed */
+.site-header nav {
+  max-width: var(--page-width);
+  margin: 0 auto;
+  padding: 4px 12px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0;
+}
+
+/* On bigger screens, the menu links get a little larger */
+@media (min-width: 600px) {
+  .site-header nav a {
+    font-size: 18px;
+    padding: 10px 12px;
+  }
+}
+
+/* The menu links: big enough to tap with a finger (at least 44px tall) */
+.site-header nav a {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 15px;
+  text-decoration: none;
+  padding: 10px 6px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+
+/* Underline appears when you point at a link */
+.site-header nav a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+
+/* ---------- Sections ---------- */
+
+/* Every section: centred, not too wide, with space around it */
+section {
+  max-width: var(--page-width);
+  margin: 0 auto;
+  padding: 48px 20px;
+  scroll-margin-top: 72px; /* so the menu doesn't cover the heading after a jump */
+}
+
+/* ---------- Reel section (the first thing people see) ---------- */
+#reel {
+  padding-top: 32px;
+}
+
+.intro {
+  font-size: 19px;
+  margin: 0 0 20px;
+}
+
+/* The videos sit in a grid: 1 per row on phones, 2 per row on bigger screens */
+.video-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+@media (min-width: 700px) {
+  .video-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* The video cards use the same yellow card look as the art (.art-card) */
+.video-grid .art-card {
+  margin: 0;
+}
+
+/* An empty spot for a future video: a 16:9 box (the shape of a video) with a dashed border */
+.reel-placeholder {
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  border: 3px dashed var(--ink);
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 16px;
+}
+
+.reel-placeholder p {
+  margin: 0;
+}
+
+.reel-placeholder .reel-label {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: clamp(22px, 3.5vw, 30px);
+}
+
+/* ---------- Art References gallery ---------- */
+
+/* Pictures flow into columns, like a pinboard:
+   1 column on phones, 2 on tablets, 3 on big screens */
+.gallery {
+  columns: 1;
+  column-gap: 24px;
+}
+
+@media (min-width: 600px) {
+  .gallery {
+    columns: 2;
+  }
+}
+
+@media (min-width: 950px) {
+  .gallery {
+    columns: 3;
+  }
+}
+
+/* Each artwork sits on a little yellow card with a charcoal outline */
+.art-card {
+  break-inside: avoid; /* never split a card between two columns */
+  margin: 0 0 24px;
+  padding: 10px 10px 6px;
+  background: var(--butter);
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+}
+
+/* The picture fills the card's width and keeps its own shape */
+.art-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+}
+
+/* Videos kept on the site fill the card's width too */
+.art-card video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+  background: #fff;
+}
+
+.art-card figcaption {
+  font-size: 15px;
+  padding: 8px 4px 2px;
+}
+
+/* ---------- Click-to-play videos ---------- */
+
+/* A video-shaped box (16:9) that holds the preview picture, then the player */
+.video {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--ink); /* shows if the preview picture can't load */
+}
+
+/* The preview is one big button you can click (or press Enter on) */
+.video-play {
+  all: unset;
+  position: absolute;
+  inset: 0;
+  cursor: pointer;
+}
+
+.video-play img,
+.video iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border: 0;
+}
+
+/* The round play button in the middle */
+.play-icon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 68px;
+  height: 68px;
+  margin: -34px 0 0 -34px;
+  border-radius: 50%;
+  background: var(--butter);
+  border: 3px solid var(--ink);
+}
+
+/* The triangle inside the play button */
+.play-icon::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 54%;
+  transform: translate(-50%, -50%);
+  border-style: solid;
+  border-width: 12px 0 12px 20px;
+  border-color: transparent transparent transparent var(--ink);
+}
+
+.video-play:hover .play-icon {
+  transform: scale(1.08);
+}
+
+/* A clear outline for keyboard users */
+.video-play:focus-visible {
+  outline: 3px solid var(--butter);
+  outline-offset: -6px;
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+  border-top: 2px solid var(--ink);
+  padding: 24px 20px 32px;
+  text-align: center;
+  font-size: 15px;
+}
+
+.site-footer p {
+  max-width: 60ch;
+  margin: 0 auto;
+}
