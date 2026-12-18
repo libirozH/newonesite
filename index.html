@@ -6,6 +6,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Libi Rozmarin Hanuka | Animation Portfolio</title>
 
+  <!-- A short description of the site, for Google search results -->
+  <meta name="description" content="Animation portfolio of Libi Rozmarin Hanuka, a third-year animation student at Sapir Academic College: 2D frame-by-frame animation, storyboarding, illustration and motion graphics.">
+
+  <!-- LINK PREVIEW: what WhatsApp, LinkedIn, Facebook etc. show when someone shares the site.
+       ⚠️ The two web addresses below must be the FULL address of the live site.
+       Uses the live address of the site. -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Libi Rozmarin Hanuka | Animation Portfolio">
+  <meta property="og:description" content="Just a bunch of drawings pretending to be alive. 2D animation, storyboards and illustration by a third-year animation student.">
+  <meta property="og:url" content="https://libirozh.github.io/newonesite/">
+  <meta property="og:image" content="https://libirozh.github.io/newonesite/images/share-preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Libi Rozmarin Hanuka, Animation portfolio, with an ink drawing of a tree">
+  <meta name="twitter:card" content="summary_large_image">
+
   <!-- The little picture in the browser tab (the "favicon"), and the icon for phone home screens -->
   <link rel="icon" type="image/png" sizes="32x32" href="images/icon-32.png">
   <link rel="apple-touch-icon" href="images/icon-180.png">
@@ -35,6 +51,9 @@
     <nav class="hero-options" aria-label="Choose where to go">
       <a class="option option-main" href="#reel">Watch my reel</a>
       <a class="option" href="#art">Art References</a>
+      <a class="option" href="#wip">WIP</a>
+      <!-- An invisible line break: About and Contact always start a second line -->
+      <span class="options-break" aria-hidden="true"></span>
       <a class="option" href="#about">About</a>
       <a class="option" href="#contact">Contact</a>
     </nav>
@@ -47,6 +66,7 @@
       <a href="#home">Home</a>
       <a href="#reel">Reel</a>
       <a href="#art">Art</a>
+      <a href="#wip">WIP</a>
       <a href="#about">About</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -101,6 +121,24 @@
     <section id="art">
       <h2>Art References</h2>
 
+      <!-- BEFORE / AFTER SLIDER: drag the line to compare the two pictures.
+           The "after" picture is underneath, the "before" picture sits on top
+           and gets cut off at the line (see js/main.js). -->
+      <figure class="art-card compare-card">
+        <div class="compare" style="--pos: 50%">
+          <img src="images/art-storyboard-after.webp" width="1200" height="675" loading="lazy"
+               alt="Colour version: a girl in a pink sweater and yellow skirt cutting her hair with scissors at a bathroom sink, looking worried at her reflection in the mirror, next to a brick wall and a sunny window">
+          <img class="compare-before" src="images/art-storyboard-before.webp" width="1200" height="675" loading="lazy"
+               alt="Black-and-white version of the same drawing, in shades of grey">
+          <span class="compare-tag compare-tag-before" aria-hidden="true">Before</span>
+          <span class="compare-tag compare-tag-after" aria-hidden="true">After</span>
+          <span class="compare-line" aria-hidden="true"><span class="compare-handle"></span></span>
+          <input class="compare-range" type="range" min="0" max="100" value="50"
+                 aria-label="Drag to compare the before and after pictures">
+        </div>
+        <figcaption>[Title, year, materials] · Drag the line to compare ↔</figcaption>
+      </figure>
+
       <!-- The gallery. To add a new piece: copy one <figure> ... </figure> block,
            change the picture file, the alt text and the caption. -->
       <div class="gallery">
@@ -132,16 +170,41 @@
       </div>
     </section>
 
-    <!-- ========== SECTION 3: ABOUT ========== -->
-    <section id="about">
-      <h2>About</h2>
-      <!-- Bio and photo will go here (Task 8) -->
+    <!-- ========== SECTION 3: WIP (work in progress) ========== -->
+    <section id="wip">
+      <h2>WIP</h2>
+      <p class="intro">Work in progress: things I'm making right now.</p>
+
+      <!-- EMPTY SPOT: replace it with pictures or videos when they're ready -->
+      <div class="reel-placeholder">
+        <p class="reel-label">Coming soon</p>
+      </div>
     </section>
 
-    <!-- ========== SECTION 4: CONTACT ========== -->
+    <!-- ========== SECTION 4: ABOUT ========== -->
+    <section id="about">
+      <h2>About</h2>
+
+      <!-- Libi's bio, in Libi's own words. Edit the text between <p class="bio"> and </p>. -->
+      <p class="bio">
+        Hi! I’m Libi Rozmarin Hanuka, a third-year animation student at Sapir Academic
+        College currently developing my graduation project. I focus on 2D frame-by-frame
+        animation, rigging and motion graphics in After Effects, timeline editing in
+        Premiere Pro, storyboarding, illustration, and clean-up, using color and atmosphere
+        to support emotion and story. Open to studio, freelance, and collaborative projects.
+      </p>
+    </section>
+
+    <!-- ========== SECTION 5: CONTACT ========== -->
     <section id="contact">
       <h2>Contact</h2>
-      <!-- Email and social links will go here (Task 9) -->
+
+      <p class="contact-intro">Want to work together, or just say hi? Send me an email:</p>
+
+      <!-- "mailto:" opens the visitor's email app with Libi's address already filled in -->
+      <a class="option contact-email" href="mailto:Libirozmarin@gmail.com">Libirozmarin@gmail.com</a>
+
+      <!-- Social links (Instagram, LinkedIn...) will go here -->
     </section>
 
   </main>
