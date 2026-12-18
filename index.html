@@ -16,15 +16,15 @@
   <meta property="og:title" content="Libi Rozmarin Hanuka | Animation Portfolio">
   <meta property="og:description" content="Just a bunch of drawings pretending to be alive. 2D animation, storyboards and illustration by a third-year animation student.">
   <meta property="og:url" content="https://libirozh.github.io/newonesite/">
-  <meta property="og:image" content="https://libirozh.github.io/newonesite/images/share-preview.jpg">
+  <meta property="og:image" content="https://libirozh.github.io/newonesite/share-preview.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Libi Rozmarin Hanuka, Animation portfolio, with an ink drawing of a tree">
   <meta name="twitter:card" content="summary_large_image">
 
   <!-- The little picture in the browser tab (the "favicon"), and the icon for phone home screens -->
-  <link rel="icon" type="image/png" sizes="32x32" href="images/icon-32.png">
-  <link rel="apple-touch-icon" href="images/icon-180.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
+  <link rel="apple-touch-icon" href="icon-180.png">
 
   <!-- Loads Nunito, the easy-to-read font for normal text (free from Google Fonts) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -32,10 +32,10 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&display=swap">
 
   <!-- Loads the heading font early, so it shows up faster -->
-  <link rel="preload" href="fonts/basteleur-bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="basteleur-bold.woff2" as="font" type="font/woff2" crossorigin>
 
   <!-- Connects the stylesheet (how the page looks) -->
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
@@ -44,7 +44,7 @@
     <h1>Libi Rozmarin Hanuka</h1>
 
     <!-- The tree mascot, drawn in ink in Libi's sketchbook -->
-    <img class="mascot" src="images/tree-mascot.png" fetchpriority="high" width="800" height="624"
+    <img class="mascot" src="tree-mascot.png" fetchpriority="high" width="800" height="624"
          alt="Ink drawing of a big, twisting tree with leafy branches, from Libi's sketchbook">
 
     <!-- The option buttons: each one jumps to a part of the page -->
@@ -60,7 +60,7 @@
   </header>
 
   <!-- ========== NAVIGATION BAR ==========
-       Hidden while the welcome screen shows, then slides in at the top (see js/main.js). -->
+       Hidden while the welcome screen shows, then slides in at the top (see main.js). -->
   <div class="site-header menu-hidden">
     <nav aria-label="Main menu">
       <a href="#home">Home</a>
@@ -82,7 +82,7 @@
       <div class="video-grid">
 
         <!-- A YouTube video. It only loads the real player when someone clicks,
-             so the page stays fast (see js/main.js).
+             so the page stays fast (see main.js).
              To add another video: copy this whole <figure> ... </figure> block
              and change the video ID (b-KFgQzfkAA) in all 3 places. -->
         <figure class="art-card">
@@ -100,9 +100,9 @@
         </figure>
 
         <!-- A short video file kept on the site itself (in the "videos" folder).
-             It plays on a loop, with no sound, once you scroll to it (see js/main.js). -->
+             It plays on a loop, with no sound, once you scroll to it (see main.js). -->
         <figure class="art-card">
-          <video src="videos/animatic-loop.mp4" poster="videos/animatic-loop-poster.webp"
+          <video src="animatic-loop.mp4" poster="animatic-loop-poster.webp"
                  width="1024" height="576" muted loop playsinline controls preload="none"
                  data-autoloop
                  aria-label="Black-and-white sketchy animatic loop of a curly-haired character"></video>
@@ -123,12 +123,12 @@
 
       <!-- BEFORE / AFTER SLIDER: drag the line to compare the two pictures.
            The "after" picture is underneath, the "before" picture sits on top
-           and gets cut off at the line (see js/main.js). -->
+           and gets cut off at the line (see main.js). -->
       <figure class="art-card compare-card">
         <div class="compare" style="--pos: 50%">
-          <img src="images/art-storyboard-after.webp" width="1200" height="675" loading="lazy"
+          <img src="art-storyboard-after.webp" width="1200" height="675" loading="lazy"
                alt="Colour version: a girl in a pink sweater and yellow skirt cutting her hair with scissors at a bathroom sink, looking worried at her reflection in the mirror, next to a brick wall and a sunny window">
-          <img class="compare-before" src="images/art-storyboard-before.webp" width="1200" height="675" loading="lazy"
+          <img class="compare-before" src="art-storyboard-before.webp" width="1200" height="675" loading="lazy"
                alt="Black-and-white version of the same drawing, in shades of grey">
           <span class="compare-tag compare-tag-before" aria-hidden="true">Before</span>
           <span class="compare-tag compare-tag-after" aria-hidden="true">After</span>
@@ -144,25 +144,25 @@
       <div class="gallery">
 
         <figure class="art-card">
-          <img src="images/art-portrait.webp" width="692" height="713" loading="lazy"
+          <img src="art-portrait.webp" width="692" height="713" loading="lazy"
                alt="Painted portrait of a man with short grey hair and a beard, looking down with a small smile, in warm brown and orange paint">
           <figcaption>Oil painting, second-year project</figcaption>
         </figure>
 
         <figure class="art-card">
-          <img src="images/art-underwater-set.webp" width="760" height="900" loading="lazy"
+          <img src="art-underwater-set.webp" width="760" height="900" loading="lazy"
                alt="Handmade miniature underwater set: a painted turquoise sea backdrop with small fish and a plant, a round pale tub, and a small figure lying on a wooden floor">
           <figcaption>2nd Year Project – Set Design</figcaption>
         </figure>
 
         <figure class="art-card">
-          <img src="images/art-glass-painting.webp" width="720" height="975" loading="lazy"
+          <img src="art-glass-painting.webp" width="720" height="975" loading="lazy"
                alt="Painting of a tall glass with green, white and pink layers and a small white cow floating inside, on a blue-and-white patterned cloth against a starry dark blue background">
           <figcaption>Oil painting, second-year final project</figcaption>
         </figure>
 
         <figure class="art-card">
-          <img src="images/art-ghost-forest.webp" width="800" height="898" loading="lazy"
+          <img src="art-ghost-forest.webp" width="800" height="898" loading="lazy"
                alt="Illustration of a little ghost in a white sheet and brown boots, sitting in an autumn forest with tall brown trees, long shadows and orange flowers">
           <figcaption>Digital painting</figcaption>
         </figure>
@@ -213,7 +213,7 @@
   <footer class="site-footer">
     <p>
       Headings are set in
-      <a href="https://velvetyne.fr/fonts/basteleur/">Basteleur</a>
+      <a href="https://velvetyne.fr/basteleur/">Basteleur</a>
       by <a href="https://keussel.studio">Keussel</a>,
       published by <a href="https://velvetyne.fr">Velvetyne</a>
       under the SIL Open Font License.
@@ -221,6 +221,6 @@
   </footer>
 
   <!-- Connects the JavaScript file. It's at the bottom so the page shows up first. -->
-  <script src="js/main.js"></script>
+  <script src="main.js"></script>
 </body>
 </html>

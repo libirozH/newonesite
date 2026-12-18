@@ -3,17 +3,17 @@
 /* ---------- Fonts ---------- */
 
 /* Basteleur by Keussel (Velvetyne), free under the SIL Open Font License.
-   The font files live in the "fonts" folder. */
+   The font files sit next to this file. */
 @font-face {
   font-family: "Basteleur";
-  src: url("../fonts/basteleur-bold.woff2") format("woff2");
+  src: url("basteleur-bold.woff2") format("woff2");
   font-weight: 700;
   font-display: swap; /* show text straight away, swap in the font when it's ready */
 }
 
 @font-face {
   font-family: "Basteleur";
-  src: url("../fonts/basteleur-moonlight.woff2") format("woff2");
+  src: url("basteleur-moonlight.woff2") format("woff2");
   font-weight: 300;
   font-display: swap;
 }
@@ -211,7 +211,7 @@ a:focus-visible {
 }
 
 /* While the welcome screen is showing, the menu hides above the top of the screen.
-   js/main.js adds or removes the "menu-hidden" class as you scroll. */
+   main.js adds or removes the "menu-hidden" class as you scroll. */
 .site-header.menu-hidden {
   transform: translateY(-100%);
   visibility: hidden;
