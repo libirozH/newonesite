@@ -167,6 +167,46 @@ a:focus-visible {
   transform: translateY(-2px);
 }
 
+/* GINGHAM OUTLINE: a red-and-cream checked ring that appears around a button
+   when you point at it (or reach it with the Tab key).
+   The checks are drawn with two see-through red stripe patterns that cross. */
+.option {
+  position: relative;  /* lets the ring sit around the button */
+  isolation: isolate;  /* keeps the ring behind the button, not behind the page */
+}
+
+.option::before {
+  content: "";
+  position: absolute;
+  inset: -10px;         /* how thick the checked ring is */
+  border-radius: 999px;
+  z-index: -2;          /* at the very back */
+  border: 2px solid var(--ink);
+  background-color: #FFF8EE;
+  background-image:
+    linear-gradient(90deg, rgba(200, 68, 58, 0.55) 50%, transparent 50%),
+    linear-gradient(rgba(200, 68, 58, 0.55) 50%, transparent 50%);
+  background-size: 8px 8px;
+  opacity: 0;           /* hidden until you point at the button */
+  transition: opacity 0.15s;
+}
+
+/* A yellow layer on top of the checks, so only the outer ring shows checks */
+.option::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 999px;
+  z-index: -1;
+  border: 2px solid var(--ink);
+  background: var(--butter);
+}
+
+.option:hover::before,
+.option:focus-visible::before {
+  opacity: 1;
+}
+
 /* "Watch my reel" is the most important button, so it's a bit bigger */
 .option-main {
   font-size: 21px;
