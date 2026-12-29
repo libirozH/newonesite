@@ -141,3 +141,43 @@
     }
   });
 }
+
+// ---------- Click to see big ----------
+// Every painting in the Art References gallery becomes a button.
+// Clicking it opens the pop-up window (the <dialog> in index.html) with a big copy.
+{
+  const lightbox = document.querySelector('.lightbox');
+  const bigImage = lightbox.querySelector('.lightbox-img');
+  const bigCaption = lightbox.querySelector('.lightbox-caption');
+  const closeButton = lightbox.querySelector('.lightbox-close');
+
+  document.querySelectorAll('.gallery .art-card img').forEach(function (img) {
+    const caption = img.closest('figure').querySelector('figcaption');
+    const captionText = caption ? caption.textContent.trim() : '';
+
+    // Wrap the picture in a button, so mouse, finger and keyboard can all open it
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'art-zoom';
+    button.setAttribute('aria-label', 'See bigger: ' + (captionText || img.alt));
+    img.parentNode.insertBefore(button, img);
+    button.appendChild(img);
+
+    button.addEventListener('click', function () {
+      bigImage.src = img.src;
+      bigImage.alt = img.alt;
+      bigCaption.textContent = captionText;
+      lightbox.showModal(); // opens the pop-up; the Esc key closes it by itself
+    });
+  });
+
+  // Close with the ✕ button...
+  closeButton.addEventListener('click', function () {
+    lightbox.close();
+  });
+
+  // ...or by clicking the dark area around the picture
+  lightbox.addEventListener('click', function (event) {
+    if (event.target === lightbox) lightbox.close();
+  });
+}
