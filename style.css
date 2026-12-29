@@ -259,7 +259,7 @@ a:focus-visible {
 /* While the welcome screen is showing, the menu hides above the top of the screen.
    main.js adds or removes the "menu-hidden" class as you scroll. */
 .site-header.menu-hidden {
-  transform: translateY(-100%);
+  transform: translateY(calc(-100% - 16px)); /* -16px also hides the checked strip */
   visibility: hidden;
 }
 
@@ -291,6 +291,19 @@ a:focus-visible {
 
 /* The menu links: big enough to tap with a finger (at least 44px tall) */
 .site-header nav a {
+  /* Buttery yellow letters with a thin charcoal sticker outline (like the headings),
+     so they're easy to read on the blue */
+  color: var(--butter);
+  text-shadow:
+    -1.5px -1.5px 0 var(--ink),
+     1.5px -1.5px 0 var(--ink),
+    -1.5px  1.5px 0 var(--ink),
+     1.5px  1.5px 0 var(--ink),
+     0     -1.5px 0 var(--ink),
+     0      1.5px 0 var(--ink),
+    -1.5px  0     0 var(--ink),
+     1.5px  0     0 var(--ink),
+     2.5px  2.5px 0 var(--ink);
   font-family: var(--font-heading);
   font-weight: 700;
   font-size: 15px;
@@ -301,10 +314,22 @@ a:focus-visible {
   align-items: center;
 }
 
-/* Underline appears when you point at a link */
+/* The word turns red when you point at it */
 .site-header nav a:hover {
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
+  color: #C8443A; /* turns the same red as the checks when you point at it */
+}
+
+/* A red-and-cream checked strip along the bottom edge of the menu */
+.site-header::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  height: 12px;
+  background: var(--gingham);
+  background-size: 8px 8px, 8px 8px, auto;
+  border-bottom: 2px solid var(--ink);
 }
 
 /* ---------- Sections ---------- */
@@ -314,7 +339,7 @@ section {
   max-width: var(--page-width);
   margin: 0 auto;
   padding: 48px 20px;
-  scroll-margin-top: 72px; /* so the menu doesn't cover the heading after a jump */
+  scroll-margin-top: 90px; /* so the menu doesn't cover the heading after a jump */
 }
 
 /* ---------- Reel section (the first thing people see) ---------- */
