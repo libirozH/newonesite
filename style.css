@@ -20,6 +20,12 @@
 
 /* ---------- Colours and fonts (change them here, they update everywhere) ---------- */
 :root {
+  /* The red-and-cream checks (gingham), used for the checked outlines.
+     Two see-through red stripe patterns cross over a cream colour. */
+  --gingham:
+    linear-gradient(90deg, rgba(200, 68, 58, 0.55) 50%, transparent 50%) border-box,
+    linear-gradient(rgba(200, 68, 58, 0.55) 50%, transparent 50%) border-box,
+    #FFF8EE;
   --paper:   #B5C7D3;  /* Pantone 13-4308 Baby Blue: background */
   --ink:     #3B3A36;  /* soft charcoal: all text */
   --sage:    #9AA58B;  /* dusty sage: shapes and borders only */
@@ -612,6 +618,74 @@ section {
   font-size: 15px;
 }
 
+/* BACK TO THE TOP: a small tree card floating in the bottom-right corner */
+.back-to-top {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 8px 10px 6px;
+  background: var(--butter);
+  border: 2px solid var(--ink);
+  border-radius: 16px;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 1.1;
+  color: var(--ink);
+  text-decoration: none;
+  transition: opacity 0.3s, transform 0.3s, visibility 0.3s;
+}
+.back-to-top img {
+  width: 56px;
+  height: auto;
+  transform-origin: 50% 100%;  /* bend from the trunk */
+  transition: transform 0.3s;
+}
+/* When you point at it: the tree leans and the card lifts a little */
+.back-to-top:hover {
+  transform: translateY(-2px);
+}
+.back-to-top:hover img {
+  transform: rotate(-4deg);
+}
+/* Hidden while the welcome screen is showing (main.js adds and removes this) */
+.back-to-top.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+}
+/* Smaller on phones, so it covers less of the page */
+@media (max-width: 599px) {
+  .back-to-top {
+    right: 10px;
+    bottom: 10px;
+    font-size: 12px;
+    padding: 6px 8px 4px;
+  }
+  .back-to-top img {
+    width: 40px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .back-to-top,
+  .back-to-top img {
+    transition: none;
+  }
+}
+
+/* Scroll smoothly instead of jumping, when you click a link on the page.
+   People who turn off motion still get the instant jump. */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
 .site-footer p {
   max-width: 60ch;
   margin: 0 auto;
@@ -730,4 +804,32 @@ section {
 @keyframes leaf-fade {
   0%, 100% { opacity: 0; }
   30%, 70% { opacity: 1; }
+}
+
+/* ---------- Checked outlines on the small signs ----------
+   The play button, the Before/After labels, the slider handle and the
+   "Back to the top" card all get the red-and-cream checked edge.
+   How it works: the border is see-through, the yellow fills only the inside
+   (padding-box), and the checks fill the whole thing (border-box), so the
+   checks only show where the border is. Two thin charcoal lines go around it. */
+.play-icon,
+.compare-tag,
+.compare-handle,
+.back-to-top {
+  border: 5px solid transparent;
+  background:
+    linear-gradient(var(--butter), var(--butter)) padding-box,
+    var(--gingham);
+  background-size: auto, 8px 8px, 8px 8px, auto;
+  box-shadow: 0 0 0 2px var(--ink), inset 0 0 0 2px var(--ink);
+}
+.play-icon {
+  border-width: 7px;
+}
+.compare-handle {
+  width: 48px;
+  height: 48px;
+}
+.back-to-top {
+  border-width: 6px;
 }

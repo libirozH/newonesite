@@ -2,15 +2,17 @@
 
 // ---------- Hide the menu while the welcome screen is showing ----------
 // The welcome screen already has its own yellow buttons, so the top menu
-// only slides in once you scroll past it.
+// (and the "Back to the top" tree in the corner) only appear once you scroll past it.
 {
   const hero = document.querySelector('.hero');
   const menu = document.querySelector('.site-header');
+  const backToTop = document.querySelector('.back-to-top');
 
   // An "observer" watches the welcome screen and tells us when it's on screen or not
   const watcher = new IntersectionObserver(function (entries) {
     const heroIsShowing = entries[0].isIntersecting;
     menu.classList.toggle('menu-hidden', heroIsShowing);
+    backToTop.classList.toggle('is-hidden', heroIsShowing); // the corner tree hides too
   }, { threshold: 0.15 }); // "showing" = at least 15% of it is visible
 
   watcher.observe(hero);

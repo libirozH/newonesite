@@ -35,9 +35,9 @@
   <link rel="preload" href="basteleur-bold.woff2" as="font" type="font/woff2" crossorigin>
 
   <!-- Connects the stylesheet (how the page looks).
-       "?v=5" is a version number: when style.css or main.js changes, raise it (v=3, v=4...)
+       "?v=8" is a version number: when style.css or main.js changes, raise it (v=3, v=4...)
        so browsers fetch the new file instead of an old saved copy. -->
-  <link rel="stylesheet" href="style.css?v=5">
+  <link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
 
@@ -215,6 +215,13 @@
   </main>
 
   <!-- ========== FOOTER (very bottom of the page) ========== -->
+  <!-- BACK TO THE TOP: a small tree in the bottom-right corner that follows you as you scroll.
+       It hides while the welcome screen is showing (see main.js). -->
+  <a class="back-to-top is-hidden" href="#home">
+    <img src="tree-mascot.png" width="80" height="62" alt="" loading="lazy">
+    Back to the top
+  </a>
+
   <footer class="site-footer">
     <p>
       Headings are set in
@@ -226,6 +233,6 @@
   </footer>
 
   <!-- Connects the JavaScript file. It's at the bottom so the page shows up first. -->
-  <script src="main.js?v=3"></script>
+  <script src="main.js?v=4"></script>
 </body>
 </html>
