@@ -78,3 +78,64 @@
     });
   });
 }
+
+// ---------- Click the tree: it shakes and leaves fall ----------
+{
+  const treeButton = document.querySelector('.mascot-button');
+  const tree = treeButton.querySelector('.mascot');
+
+  // Leaf colours: the site's sage, mustard and rose, plus the red from the site icon
+  const colours = ['#9AA58B', '#C8A95B', '#C9A39A', '#C8443A'];
+
+  // A small leaf shape with a charcoal outline and a line down the middle
+  function leafDrawing(colour) {
+    return '<svg viewBox="0 0 24 32" aria-hidden="true">' +
+      '<path d="M12 1 C3 9 3 22 12 30 C21 22 21 9 12 1 Z" fill="' + colour + '" stroke="#3B3A36" stroke-width="1.6"/>' +
+      '<path d="M12 5 V29" stroke="#3B3A36" stroke-width="1.2" fill="none"/>' +
+      '</svg>';
+  }
+
+  // A random number between min and max
+  function random(min, max) {
+    return min + Math.random() * (max - min);
+  }
+
+  treeButton.addEventListener('click', function () {
+    // Shake the tree (remove the class first, so it can shake again on the next click)
+    treeButton.classList.remove('shaking');
+    void treeButton.offsetWidth; // tiny trick that lets the animation restart
+    treeButton.classList.add('shaking');
+
+    // Don't let the screen fill up if someone clicks a lot
+    if (document.querySelectorAll('.leaf').length > 60) return;
+
+    // Leaves start somewhere in the top part of the tree (the leafy branches)
+    const box = tree.getBoundingClientRect();
+
+    for (let i = 0; i < 16; i++) {
+      const leaf = document.createElement('span');
+      leaf.className = 'leaf';
+      leaf.innerHTML = leafDrawing(colours[i % colours.length]);
+
+      const startX = box.left + random(0.1, 0.9) * box.width;
+      const startY = box.top + random(0.05, 0.55) * box.height;
+      leaf.style.left = startX + 'px';
+      leaf.style.top = startY + 'px';
+
+      // Every leaf is a bit different: size, speed, how far it swings
+      leaf.style.setProperty('--size', random(14, 24) + 'px');
+      leaf.style.setProperty('--time', random(3, 5) + 's');
+      leaf.style.setProperty('--swing', random(0.8, 1.6) + 's');
+      leaf.style.setProperty('--sway', random(10, 30) + 'px');
+      leaf.style.setProperty('--drop', (window.innerHeight - startY + 40) + 'px');
+      leaf.style.animationDelay = random(0, 0.6) + 's';
+
+      // When the leaf has finished falling, remove it from the page
+      leaf.addEventListener('animationend', function (event) {
+        if (event.target === leaf) leaf.remove();
+      });
+
+      document.body.appendChild(leaf);
+    }
+  });
+}

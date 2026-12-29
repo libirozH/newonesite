@@ -35,9 +35,9 @@
   <link rel="preload" href="basteleur-bold.woff2" as="font" type="font/woff2" crossorigin>
 
   <!-- Connects the stylesheet (how the page looks).
-       "?v=2" is a version number: when style.css or main.js changes, raise it (v=3, v=4...)
+       "?v=3" is a version number: when style.css or main.js changes, raise it (v=3, v=4...)
        so browsers fetch the new file instead of an old saved copy. -->
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 
@@ -45,9 +45,12 @@
   <header class="hero" id="home">
     <h1>Libi Rozmarin Hanuka</h1>
 
-    <!-- The tree mascot, drawn in ink in Libi's sketchbook -->
-    <img class="mascot" src="tree-mascot.png" fetchpriority="high" width="800" height="624"
-         alt="Ink drawing of a big, twisting tree with leafy branches, from Libi's sketchbook">
+    <!-- The tree mascot, drawn in ink in Libi's sketchbook.
+         It's a button: click it and the tree shakes and leaves fall (see main.js). -->
+    <button class="mascot-button" type="button"
+            aria-label="Ink drawing of a big, twisting tree from Libi's sketchbook. Click to shake the tree">
+      <img class="mascot" src="tree-mascot.png" fetchpriority="high" width="800" height="624" alt="">
+    </button>
 
     <!-- The option buttons: each one jumps to a part of the page -->
     <nav class="hero-options" aria-label="Choose where to go">
@@ -223,6 +226,6 @@
   </footer>
 
   <!-- Connects the JavaScript file. It's at the bottom so the page shows up first. -->
-  <script src="main.js?v=2"></script>
+  <script src="main.js?v=3"></script>
 </body>
 </html>

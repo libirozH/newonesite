@@ -616,3 +616,82 @@ section {
   max-width: 60ch;
   margin: 0 auto;
 }
+
+/* ---------- Falling leaves (click the tree) ---------- */
+
+/* The tree is a button, but it shouldn't look like one: no grey box */
+.mascot-button {
+  display: block;
+  max-width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  border-radius: 16px;
+  cursor: pointer;
+}
+
+/* The tree leans a tiny bit when you point at it, a hint that it does something */
+.mascot {
+  transform-origin: 50% 100%;  /* bend from the trunk, not the middle */
+  transition: transform 0.3s;
+}
+.mascot-button:hover .mascot {
+  transform: rotate(-1.5deg);
+}
+
+/* A quick shake when clicked */
+.mascot-button.shaking .mascot {
+  animation: tree-shake 0.5s ease-in-out;
+}
+@keyframes tree-shake {
+  0%, 100% { transform: rotate(0); }
+  20%      { transform: rotate(-3deg); }
+  40%      { transform: rotate(3deg); }
+  60%      { transform: rotate(-2deg); }
+  80%      { transform: rotate(1deg); }
+}
+
+/* Each leaf is made by main.js. The outer box falls straight down... */
+.leaf {
+  position: fixed;
+  z-index: 50;
+  pointer-events: none;      /* leaves never block clicks */
+  width: var(--size);
+  animation: leaf-fall var(--time) linear both;
+}
+/* ...and the leaf drawing inside it swings side to side and spins */
+.leaf svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  animation: leaf-sway var(--swing) ease-in-out infinite alternate;
+}
+@keyframes leaf-fall {
+  0%   { transform: translateY(0); opacity: 0; }
+  8%   { opacity: 1; }
+  85%  { opacity: 1; }
+  100% { transform: translateY(var(--drop)); opacity: 0; }
+}
+@keyframes leaf-sway {
+  from { transform: translateX(calc(var(--sway) * -1)) rotate(-35deg); }
+  to   { transform: translateX(var(--sway)) rotate(35deg); }
+}
+
+/* People who turn off motion: leaves just appear and fade, no falling or shaking */
+@media (prefers-reduced-motion: reduce) {
+  .mascot-button.shaking .mascot,
+  .mascot-button:hover .mascot {
+    animation: none;
+    transform: none;
+  }
+  .leaf {
+    animation: leaf-fade 2s both;
+  }
+  .leaf svg {
+    animation: none;
+  }
+}
+@keyframes leaf-fade {
+  0%, 100% { opacity: 0; }
+  30%, 70% { opacity: 1; }
+}
