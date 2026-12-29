@@ -20,26 +20,83 @@
 
 // ---------- Click-to-play YouTube videos ----------
 // The page first shows only a small preview picture. The real YouTube player
-// (which is big and slow) only loads when someone clicks it.
-// To add a video: give a box  class="video" data-youtube="VIDEO-ID"  (see index.html).
+// (which is big and slow) only loads when someone clicks the picture or the ► button.
+// After that, the round button pauses and plays the YouTube video, like on the loop.
+// To add a video: copy the Shmil <figure> in index.html and change the video ID.
+const YOUTUBE_SITE = 'https://www.youtube-nocookie.com'; // YouTube's more private version
+
+// Makes a YouTube player (an "iframe": a little window showing another website)
+function makeYouTubePlayer(id) {
+  const player = document.createElement('iframe');
+  // enablejsapi=1 lets our buttons talk to the player (pause / play)
+  let address = YOUTUBE_SITE + '/embed/' + id + '?autoplay=1&rel=0&enablejsapi=1';
+  if (location.origin.startsWith('http')) address += '&origin=' + encodeURIComponent(location.origin);
+  player.src = address;
+  player.title = 'YouTube video player';
+  player.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+  player.allowFullscreen = true;
+  // YouTube needs to know which website the video is on, or it may refuse to play
+  player.referrerPolicy = 'strict-origin-when-cross-origin';
+  return player;
+}
+
+// Sends a command ("pauseVideo" or "playVideo") to a YouTube player
+function tellYouTube(player, command) {
+  player.contentWindow.postMessage(JSON.stringify({ event: 'command', func: command, args: [] }), '*');
+}
+
 {
-  const videoBoxes = document.querySelectorAll('.video[data-youtube]');
+  document.querySelectorAll('.video[data-youtube]').forEach(function (box) {
+    const id = box.dataset.youtube;
+    const figure = box.closest('figure');
+    const toggle = figure.querySelector('.video-toggle');
+    const name = toggle.getAttribute('aria-label').replace('Play video: ', '');
+    let player = null;
+    let playing = false;
 
-  videoBoxes.forEach(function (box) {
-    const button = box.querySelector('.video-play');
+    function updateButton() {
+      toggle.textContent = playing ? '❚❚' : '►';
+      toggle.setAttribute('aria-label', (playing ? 'Pause video: ' : 'Play video: ') + name);
+    }
 
-    button.addEventListener('click', function () {
-      const id = box.dataset.youtube;
-      const player = document.createElement('iframe');
-      // "youtube-nocookie" is YouTube's more private version: no tracking until you press play
-      player.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0';
-      player.title = 'YouTube video player';
-      player.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
-      player.allowFullscreen = true;
-      // YouTube needs to know which website the video is on, or it may refuse to play
-      player.referrerPolicy = 'strict-origin-when-cross-origin';
+    function loadPlayer() {
+      player = makeYouTubePlayer(id);
+      // Once the player has loaded, ask it to tell us when it plays or pauses
+      player.addEventListener('load', function () {
+        player.contentWindow.postMessage(JSON.stringify({ event: 'listening', id: id }), '*');
+      });
       box.replaceChildren(player); // swap the preview picture for the real player
+      playing = true;
+      updateButton();
+    }
+
+    // YouTube sends messages when the video plays (state 1), pauses (2) or ends (0)
+    window.addEventListener('message', function (event) {
+      if (!player || event.origin !== YOUTUBE_SITE || event.source !== player.contentWindow) return;
+      let data;
+      try { data = JSON.parse(event.data); } catch (error) { return; }
+      const state = data.info && data.info.playerState;
+      if (state === 1) { playing = true; updateButton(); }
+      if (state === 2 || state === 0) { playing = false; updateButton(); }
     });
+
+    box.querySelector('.video-play').addEventListener('click', loadPlayer);
+
+    toggle.addEventListener('click', function () {
+      if (!player) return loadPlayer();
+      tellYouTube(player, playing ? 'pauseVideo' : 'playVideo');
+      playing = !playing;
+      updateButton();
+    });
+
+    // Lets the "see big" button pause this small player first
+    figure.pauseSmallVideo = function () {
+      if (player && playing) {
+        tellYouTube(player, 'pauseVideo');
+        playing = false;
+        updateButton();
+      }
+    };
   });
 }
 
@@ -48,25 +105,46 @@
 // and pause when you scroll away, so they don't use up phone data or battery for nothing.
 // If someone has "reduce motion" turned on in their settings, nothing plays by itself:
 // they can press play when they want.
+// The round ❚❚/► button pauses and plays. If you pause it, it stays paused.
 {
-  const loops = document.querySelectorAll('video[data-autoloop]');
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  if (!reduceMotion) {
-    const loopWatcher = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          entry.target.play().catch(function () {}); // ignore if the browser says no
-        } else {
-          entry.target.pause();
-        }
-      });
-    }, { threshold: 0.5 }); // "on screen" = at least half of the video is visible
+  document.querySelectorAll('video[data-autoloop]').forEach(function (video) {
+    const toggle = video.closest('figure').querySelector('.video-toggle');
+    let pausedByVisitor = false;
 
-    loops.forEach(function (video) {
-      loopWatcher.observe(video);
+    // Keep the button's picture and label in step with the video
+    function updateButton() {
+      const playing = !video.paused;
+      toggle.textContent = playing ? '❚❚' : '►'; // plain symbols, so phones don't swap them for emoji
+      toggle.setAttribute('aria-label', playing ? 'Pause animation' : 'Play animation');
+    }
+    video.addEventListener('play', updateButton);
+    video.addEventListener('pause', updateButton);
+
+    toggle.addEventListener('click', function () {
+      if (video.paused) {
+        pausedByVisitor = false;
+        video.play().catch(function () {});
+      } else {
+        pausedByVisitor = true;
+        video.pause();
+      }
     });
-  }
+
+    if (!reduceMotion) {
+      const loopWatcher = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting && !pausedByVisitor) {
+            video.play().catch(function () {}); // ignore if the browser says no
+          } else if (!entry.isIntersecting) {
+            video.pause();
+          }
+        });
+      }, { threshold: 0.5 }); // "on screen" = at least half of the video is visible
+      loopWatcher.observe(video);
+    }
+  });
 }
 
 // ---------- Before / after slider ----------
@@ -145,15 +223,33 @@
 // ---------- Click to see big ----------
 // Every painting in the Art References gallery becomes a button.
 // Clicking it opens the pop-up window (the <dialog> in index.html) with a big copy.
+// ❮ and ❯ (or the arrow keys) move to the previous or next painting without closing.
+// The videos' ⤢ buttons open the video big in the same pop-up.
 {
   const lightbox = document.querySelector('.lightbox');
   const bigImage = lightbox.querySelector('.lightbox-img');
+  const bigVideo = lightbox.querySelector('.lightbox-video');
   const bigCaption = lightbox.querySelector('.lightbox-caption');
   const closeButton = lightbox.querySelector('.lightbox-close');
+  const prevButton = lightbox.querySelector('.lightbox-prev');
+  const nextButton = lightbox.querySelector('.lightbox-next');
 
-  document.querySelectorAll('.gallery .art-card img').forEach(function (img) {
+  const paintings = [];  // the list of paintings, in page order
+  let current = 0;       // which painting is showing
+
+  function showPainting(index) {
+    // Wrap around: after the last painting comes the first again
+    current = (index + paintings.length) % paintings.length;
+    const painting = paintings[current];
+    bigImage.src = painting.src;
+    bigImage.alt = painting.alt;
+    bigCaption.textContent = painting.caption;
+  }
+
+  document.querySelectorAll('.gallery .art-card img').forEach(function (img, index) {
     const caption = img.closest('figure').querySelector('figcaption');
     const captionText = caption ? caption.textContent.trim() : '';
+    paintings.push({ src: img.src, alt: img.alt, caption: captionText });
 
     // Wrap the picture in a button, so mouse, finger and keyboard can all open it
     const button = document.createElement('button');
@@ -164,10 +260,58 @@
     button.appendChild(img);
 
     button.addEventListener('click', function () {
-      bigImage.src = img.src;
-      bigImage.alt = img.alt;
-      bigCaption.textContent = captionText;
+      bigVideo.hidden = true;
+      bigYouTube.hidden = true;
+      bigImage.hidden = false;
+      prevButton.hidden = false;
+      nextButton.hidden = false;
+      showPainting(index);
       lightbox.showModal(); // opens the pop-up; the Esc key closes it by itself
+    });
+  });
+
+  prevButton.addEventListener('click', function () { showPainting(current - 1); });
+  nextButton.addEventListener('click', function () { showPainting(current + 1); });
+
+  // Arrow keys on the keyboard do the same (only for paintings, not the video)
+  lightbox.addEventListener('keydown', function (event) {
+    if (nextButton.hidden) return;
+    if (event.key === 'ArrowRight') showPainting(current + 1);
+    if (event.key === 'ArrowLeft') showPainting(current - 1);
+  });
+
+  const bigYouTube = lightbox.querySelector('.lightbox-youtube');
+
+  // The videos' ⤢ buttons: show the video big, with no ❮ ❯ arrows
+  document.querySelectorAll('.video-big').forEach(function (button) {
+    const figure = button.closest('figure');
+    const smallVideo = figure.querySelector('video');        // the loop (a video file)
+    const youTubeBox = figure.querySelector('[data-youtube]'); // Shmil (a YouTube video)
+    // The caption text, without the buttons
+    const captionText = figure.querySelector('.video-caption span').textContent.replace(/\s+/g, ' ').replace(' · Watch on YouTube', '').trim();
+
+    button.addEventListener('click', function () {
+      bigImage.hidden = true;
+      prevButton.hidden = true;
+      nextButton.hidden = true;
+      bigCaption.textContent = captionText;
+
+      if (youTubeBox) {
+        if (figure.pauseSmallVideo) figure.pauseSmallVideo();
+        bigVideo.hidden = true;
+        bigYouTube.hidden = false;
+        bigYouTube.replaceChildren(makeYouTubePlayer(youTubeBox.dataset.youtube));
+        lightbox.showModal();
+      } else {
+        smallVideo.pause();
+        bigYouTube.hidden = true;
+        bigVideo.hidden = false;
+        bigVideo.src = smallVideo.currentSrc || smallVideo.src;
+        bigVideo.poster = smallVideo.poster;
+        bigVideo.setAttribute('aria-label', smallVideo.getAttribute('aria-label'));
+        lightbox.showModal();
+        bigVideo.play().catch(function () {});
+      }
     });
   });
 
@@ -179,5 +323,11 @@
   // ...or by clicking the dark area around the picture
   lightbox.addEventListener('click', function (event) {
     if (event.target === lightbox) lightbox.close();
+  });
+
+  // When the pop-up closes, stop the big videos so they don't keep playing hidden
+  lightbox.addEventListener('close', function () {
+    bigVideo.pause();
+    bigYouTube.replaceChildren(); // removing the YouTube player stops it
   });
 }

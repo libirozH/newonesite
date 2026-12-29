@@ -35,9 +35,9 @@
   <link rel="preload" href="basteleur-bold.woff2" as="font" type="font/woff2" crossorigin>
 
   <!-- Connects the stylesheet (how the page looks).
-       "?v=14" is a version number: when style.css or main.js changes, raise it (v=3, v=4...)
+       "?v=16" is a version number: when style.css or main.js changes, raise it (v=3, v=4...)
        so browsers fetch the new file instead of an old saved copy. -->
-  <link rel="stylesheet" href="style.css?v=14">
+  <link rel="stylesheet" href="style.css?v=16">
 </head>
 <body>
 
@@ -95,23 +95,36 @@
             <button class="video-play" type="button" aria-label="Play video: Shmil the cat">
               <img src="https://i.ytimg.com/vi/b-KFgQzfkAA/hqdefault.jpg" width="480" height="360"
                    loading="lazy" alt="" onerror="this.remove()">
-              <span class="play-icon" aria-hidden="true"></span>
             </button>
           </div>
-          <figcaption>
-            Shmil the cat, second year animation. ·
-            <a href="https://youtu.be/b-KFgQzfkAA">Watch on YouTube</a>
+          <!-- Caption on the left, the two round buttons (play/pause and see big) on the right -->
+          <figcaption class="video-caption">
+            <span>
+              Shmil the cat, second year animation. ·
+              <a href="https://youtu.be/b-KFgQzfkAA">Watch on YouTube</a>
+            </span>
+            <span class="video-tools">
+              <button class="round-btn video-toggle" type="button" aria-label="Play video: Shmil the cat">►</button>
+              <button class="round-btn video-big" type="button" aria-label="See bigger: Shmil the cat">⤢</button>
+            </span>
           </figcaption>
         </figure>
 
-        <!-- A short video file kept on the site itself (in the "videos" folder).
-             It plays on a loop, with no sound, once you scroll to it (see main.js). -->
+        <!-- A short video file kept on the site itself.
+             It plays on a loop, with no sound, once you scroll to it (see main.js).
+             The two round buttons under it: pause/play, and see it big. -->
         <figure class="art-card">
           <video src="animatic-loop.mp4" poster="animatic-loop-poster.webp"
-                 width="1024" height="576" muted loop playsinline controls preload="none"
+                 width="1024" height="576" muted loop playsinline preload="none"
                  data-autoloop
                  aria-label="Black-and-white sketchy animatic loop of a curly-haired character"></video>
-          <figcaption>Animatic practice "loop", third year.</figcaption>
+          <figcaption class="video-caption">
+            <span>Animatic practice "loop", third year.</span>
+            <span class="video-tools">
+              <button class="round-btn video-toggle" type="button" aria-label="Play animation">►</button>
+              <button class="round-btn video-big" type="button" aria-label="See bigger: Animatic practice loop">⤢</button>
+            </span>
+          </figcaption>
         </figure>
 
         <!-- EMPTY SPOT for a future video. Replace it with a video card when it's ready. -->
@@ -249,8 +262,12 @@
   <!-- CLICK TO SEE BIG: the pop-up window that shows a painting large.
        It starts empty; main.js fills it with the picture you clicked. -->
   <dialog class="lightbox" aria-label="Bigger picture">
-    <button class="lightbox-close" type="button" aria-label="Close">✕</button>
+    <button class="round-btn lightbox-close" type="button" aria-label="Close">✕</button>
+    <button class="round-btn lightbox-prev" type="button" aria-label="Previous picture">❮</button>
+    <button class="round-btn lightbox-next" type="button" aria-label="Next picture">❯</button>
     <img class="lightbox-img" alt="">
+    <video class="lightbox-video" muted loop playsinline controls hidden></video>
+    <div class="lightbox-youtube" hidden></div>
     <p class="lightbox-caption"></p>
   </dialog>
 
@@ -272,6 +289,6 @@
   </footer>
 
   <!-- Connects the JavaScript file. It's at the bottom so the page shows up first. -->
-  <script src="main.js?v=5"></script>
+  <script src="main.js?v=7"></script>
 </body>
 </html>

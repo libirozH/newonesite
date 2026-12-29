@@ -620,35 +620,6 @@ section {
   border: 0;
 }
 
-/* The round play button in the middle */
-.play-icon {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 68px;
-  height: 68px;
-  margin: -34px 0 0 -34px;
-  border-radius: 50%;
-  background: var(--butter);
-  border: 3px solid var(--ink);
-}
-
-/* The triangle inside the play button */
-.play-icon::after {
-  content: "";
-  position: absolute;
-  top: 50%;
-  left: 54%;
-  transform: translate(-50%, -50%);
-  border-style: solid;
-  border-width: 12px 0 12px 20px;
-  border-color: transparent transparent transparent var(--ink);
-}
-
-.video-play:hover .play-icon {
-  transform: scale(1.08);
-}
-
 /* A clear outline for keyboard users */
 .video-play:focus-visible {
   outline: 3px solid var(--butter);
@@ -876,12 +847,11 @@ section {
 }
 
 /* ---------- Checked outlines on the small signs ----------
-   The play button, the Before/After labels, the slider handle and the
+   The Before/After labels, the slider handle and the
    "Back to the top" card all get the red-and-cream checked edge.
    How it works: the border is see-through, the yellow fills only the inside
    (padding-box), and the checks fill the whole thing (border-box), so the
    checks only show where the border is. Two thin charcoal lines go around it. */
-.play-icon,
 .compare-tag,
 .compare-handle,
 .back-to-top {
@@ -891,9 +861,6 @@ section {
     var(--gingham);
   background-size: auto, 8px 8px, 8px 8px, auto;
   box-shadow: 0 0 0 2px var(--ink), inset 0 0 0 2px var(--ink);
-}
-.play-icon {
-  border-width: 7px;
 }
 .compare-handle {
   width: 48px;
@@ -964,17 +931,17 @@ section {
   text-align: center;
 }
 
-/* The round ✕ button in the top-right corner, with the checked edge */
-.lightbox-close {
-  position: absolute;
-  top: -18px;
-  right: -18px;
+/* ROUND BUTTONS with the red checked edge: ✕, ❮ ❯, pause/play and "see big" */
+.round-btn {
   width: 48px;
   height: 48px;
+  padding: 0;
   display: grid;
   place-items: center;
+  font-family: var(--font-body);
   font-size: 20px;
   font-weight: 700;
+  line-height: 1;
   color: var(--ink);
   cursor: pointer;
   border-radius: 50%;
@@ -985,19 +952,105 @@ section {
   background-size: auto, 8px 8px, 8px 8px, auto;
   box-shadow: 0 0 0 2px var(--ink), inset 0 0 0 2px var(--ink);
 }
-.lightbox-close:focus-visible {
-  outline: 3px solid var(--butter);
+.round-btn:hover {
+  transform: translateY(-2px);
+}
+.round-btn:focus-visible {
+  outline: 3px solid var(--ink);
   outline-offset: 3px;
 }
-/* On phones, keep the ✕ inside the screen */
+
+/* ✕ sits on the top-right corner of the pop-up */
+.lightbox-close {
+  position: absolute;
+  top: -18px;
+  right: -18px;
+  z-index: 2;
+}
+
+/* ❮ and ❯ sit on the left and right edges, halfway down */
+.lightbox-prev,
+.lightbox-next {
+  position: absolute;
+  top: 50%;
+  margin-top: -24px;
+  z-index: 2;
+  font-size: 18px;
+}
+.lightbox-prev { left: -24px; }
+.lightbox-next { right: -24px; }
+.lightbox-prev:hover,
+.lightbox-next:hover {
+  transform: none;      /* they're held in place by margin-top, so no lift here */
+  filter: brightness(1.05);
+}
+
+/* The big video in the pop-up */
+.lightbox-video {
+  display: block;
+  max-width: 100%;
+  max-height: calc(92svh - 80px);
+  margin: 0 auto;
+  border-radius: 8px;
+  background: #fff;
+}
+.lightbox-video[hidden],
+.lightbox-img[hidden],
+.lightbox-prev[hidden],
+.lightbox-next[hidden] {
+  display: none;
+}
+
+/* On phones, keep the buttons inside the screen */
 @media (max-width: 599px) {
   .lightbox-close {
     top: -14px;
     right: -6px;
   }
+  .lightbox-prev { left: -6px; }
+  .lightbox-next { right: -6px; }
+}
+
+/* ---------- Video buttons (Shmil the cat and the loop) ----------
+   The caption sits on the left and the two round buttons on the right, under the video,
+   so they never cover the picture or YouTube's own controls. */
+.video-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.video-tools {
+  display: flex;
+  flex-shrink: 0;       /* the buttons never get squashed */
+  gap: 10px;
+  padding: 4px 4px 2px;
+}
+.video-tools .round-btn {
+  width: 44px;
+  height: 44px;
+  font-size: 17px;
+}
+
+/* The big YouTube player in the pop-up: video shape (16:9), as wide as fits */
+.lightbox-youtube {
+  width: min(88vw, 960px, calc((92svh - 80px) * 16 / 9));
+  aspect-ratio: 16 / 9;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--ink);
+}
+.lightbox-youtube iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.lightbox-youtube[hidden] {
+  display: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .round-btn:hover { transform: none; }
   .art-zoom img { transition: none; }
   .art-zoom:hover img { transform: none; }
   .lightbox[open] { animation: none; }
