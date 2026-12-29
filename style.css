@@ -395,6 +395,50 @@ section {
   font-size: clamp(22px, 3.5vw, 30px);
 }
 
+/* ---------- WIP: open-and-close project (3rd Year Film) ---------- */
+
+/* The yellow button you click to open it */
+.project-toggle {
+  cursor: pointer;
+  list-style: none;      /* hides the little default triangle */
+  gap: 10px;
+}
+.project-toggle::-webkit-details-marker {
+  display: none;         /* hides the default triangle in Safari */
+}
+
+/* The arrow flips up when the project is open */
+.project-arrow {
+  display: inline-block;
+  transition: transform 0.2s;
+}
+.project[open] .project-arrow {
+  transform: rotate(180deg);
+}
+
+/* The space under the button, where the parts sit */
+.project-body {
+  margin-top: 24px;
+}
+.project-part h3 {
+  font-size: clamp(22px, 3vw, 28px);
+  margin: 0 0 12px;
+}
+
+/* The script card: a short line of text and a yellow button */
+.art-card.script-card {
+  padding: 20px;
+}
+.script-card p {
+  margin: 0 0 16px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-arrow {
+    transition: none;
+  }
+}
+
 /* ---------- Before / after slider ---------- */
 
 .compare-card {
