@@ -221,37 +221,74 @@ function tellYouTube(player, command) {
 }
 
 // ---------- Click to see big ----------
-// Every painting in the Art References gallery becomes a button.
-// Clicking it opens the pop-up window (the <dialog> in index.html) with a big copy.
-// ❮ and ❯ (or the arrow keys) move to the previous or next painting without closing.
-// The videos' ⤢ buttons open the video big in the same pop-up.
+// Paintings in Art References, and the videos' ⤢ buttons, open the pop-up window
+// (the <dialog> in index.html) with a big copy.
+// ❮ and ❯ (or the arrow keys) move to the previous or next one without closing:
+// paintings move between paintings, videos move between videos.
 {
   const lightbox = document.querySelector('.lightbox');
   const bigImage = lightbox.querySelector('.lightbox-img');
   const bigVideo = lightbox.querySelector('.lightbox-video');
+  const bigYouTube = lightbox.querySelector('.lightbox-youtube');
   const bigCaption = lightbox.querySelector('.lightbox-caption');
   const closeButton = lightbox.querySelector('.lightbox-close');
   const prevButton = lightbox.querySelector('.lightbox-prev');
   const nextButton = lightbox.querySelector('.lightbox-next');
 
-  const paintings = [];  // the list of paintings, in page order
-  let current = 0;       // which painting is showing
+  const paintings = []; // { type: 'image', src, alt, caption }
+  const videos = [];    // { type: 'file' or 'youtube', ..., caption }
+  let group = paintings; // which list is showing
+  let current = 0;       // which item in that list is showing
 
-  function showPainting(index) {
-    // Wrap around: after the last painting comes the first again
-    current = (index + paintings.length) % paintings.length;
-    const painting = paintings[current];
-    bigImage.src = painting.src;
-    bigImage.alt = painting.alt;
-    bigCaption.textContent = painting.caption;
+  // Stops whatever is playing in the pop-up
+  function stopBigVideos() {
+    bigVideo.pause();
+    bigYouTube.replaceChildren(); // removing the YouTube player stops it
   }
 
-  document.querySelectorAll('.gallery .art-card img').forEach(function (img, index) {
+  // Shows item number "index" from the current list
+  function showItem(index) {
+    // Wrap around: after the last one comes the first again
+    current = (index + group.length) % group.length;
+    const item = group[current];
+    stopBigVideos();
+    bigImage.hidden = item.type !== 'image';
+    bigVideo.hidden = item.type !== 'file';
+    bigYouTube.hidden = item.type !== 'youtube';
+    bigCaption.textContent = item.caption;
+
+    if (item.type === 'image') {
+      bigImage.src = item.src;
+      bigImage.alt = item.alt;
+    } else if (item.type === 'file') {
+      bigVideo.src = item.src;
+      bigVideo.poster = item.poster;
+      bigVideo.setAttribute('aria-label', item.label);
+      bigVideo.play().catch(function () {});
+    } else {
+      bigYouTube.replaceChildren(makeYouTubePlayer(item.id));
+    }
+  }
+
+  // Opens the pop-up on one item of a list
+  function open(list, index) {
+    group = list;
+    const several = list.length > 1;
+    prevButton.hidden = !several;
+    nextButton.hidden = !several;
+    prevButton.setAttribute('aria-label', list === videos ? 'Previous video' : 'Previous picture');
+    nextButton.setAttribute('aria-label', list === videos ? 'Next video' : 'Next picture');
+    if (!lightbox.open) lightbox.showModal(); // the Esc key closes it by itself
+    showItem(index);
+  }
+
+  // The paintings: wrap each picture in a button, so mouse, finger and keyboard can open it
+  document.querySelectorAll('.gallery .art-card img').forEach(function (img) {
     const caption = img.closest('figure').querySelector('figcaption');
     const captionText = caption ? caption.textContent.trim() : '';
-    paintings.push({ src: img.src, alt: img.alt, caption: captionText });
+    const index = paintings.length;
+    paintings.push({ type: 'image', src: img.src, alt: img.alt, caption: captionText });
 
-    // Wrap the picture in a button, so mouse, finger and keyboard can all open it
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'art-zoom';
@@ -259,60 +296,49 @@ function tellYouTube(player, command) {
     img.parentNode.insertBefore(button, img);
     button.appendChild(img);
 
-    button.addEventListener('click', function () {
-      bigVideo.hidden = true;
-      bigYouTube.hidden = true;
-      bigImage.hidden = false;
-      prevButton.hidden = false;
-      nextButton.hidden = false;
-      showPainting(index);
-      lightbox.showModal(); // opens the pop-up; the Esc key closes it by itself
-    });
+    button.addEventListener('click', function () { open(paintings, index); });
   });
 
-  prevButton.addEventListener('click', function () { showPainting(current - 1); });
-  nextButton.addEventListener('click', function () { showPainting(current + 1); });
-
-  // Arrow keys on the keyboard do the same (only for paintings, not the video)
-  lightbox.addEventListener('keydown', function (event) {
-    if (nextButton.hidden) return;
-    if (event.key === 'ArrowRight') showPainting(current + 1);
-    if (event.key === 'ArrowLeft') showPainting(current - 1);
-  });
-
-  const bigYouTube = lightbox.querySelector('.lightbox-youtube');
-
-  // The videos' ⤢ buttons: show the video big, with no ❮ ❯ arrows
+  // The videos: each ⤢ button opens its video big
   document.querySelectorAll('.video-big').forEach(function (button) {
     const figure = button.closest('figure');
-    const smallVideo = figure.querySelector('video');        // the loop (a video file)
+    const smallVideo = figure.querySelector('video');         // the loop (a video file)
     const youTubeBox = figure.querySelector('[data-youtube]'); // Shmil (a YouTube video)
-    // The caption text, without the buttons
-    const captionText = figure.querySelector('.video-caption span').textContent.replace(/\s+/g, ' ').replace(' · Watch on YouTube', '').trim();
+    // The caption text, without the buttons and the "Watch on YouTube" link
+    const captionText = figure.querySelector('.video-caption span').textContent
+      .replace(/\s+/g, ' ').replace(' · Watch on YouTube', '').trim();
+    const index = videos.length;
+
+    if (youTubeBox) {
+      videos.push({ type: 'youtube', id: youTubeBox.dataset.youtube, caption: captionText });
+    } else {
+      videos.push({
+        type: 'file',
+        src: smallVideo.currentSrc || smallVideo.src,
+        poster: smallVideo.poster,
+        label: smallVideo.getAttribute('aria-label'),
+        caption: captionText
+      });
+    }
 
     button.addEventListener('click', function () {
-      bigImage.hidden = true;
-      prevButton.hidden = true;
-      nextButton.hidden = true;
-      bigCaption.textContent = captionText;
-
-      if (youTubeBox) {
-        if (figure.pauseSmallVideo) figure.pauseSmallVideo();
-        bigVideo.hidden = true;
-        bigYouTube.hidden = false;
-        bigYouTube.replaceChildren(makeYouTubePlayer(youTubeBox.dataset.youtube));
-        lightbox.showModal();
-      } else {
-        smallVideo.pause();
-        bigYouTube.hidden = true;
-        bigVideo.hidden = false;
-        bigVideo.src = smallVideo.currentSrc || smallVideo.src;
-        bigVideo.poster = smallVideo.poster;
-        bigVideo.setAttribute('aria-label', smallVideo.getAttribute('aria-label'));
-        lightbox.showModal();
-        bigVideo.play().catch(function () {});
-      }
+      // Pause the small videos, so you don't see or hear them twice
+      document.querySelectorAll('#reel figure').forEach(function (fig) {
+        if (fig.pauseSmallVideo) fig.pauseSmallVideo();
+      });
+      if (smallVideo) smallVideo.pause();
+      open(videos, index);
     });
+  });
+
+  prevButton.addEventListener('click', function () { showItem(current - 1); });
+  nextButton.addEventListener('click', function () { showItem(current + 1); });
+
+  // Arrow keys on the keyboard do the same
+  lightbox.addEventListener('keydown', function (event) {
+    if (nextButton.hidden) return;
+    if (event.key === 'ArrowRight') showItem(current + 1);
+    if (event.key === 'ArrowLeft') showItem(current - 1);
   });
 
   // Close with the ✕ button...
@@ -326,8 +352,5 @@ function tellYouTube(player, command) {
   });
 
   // When the pop-up closes, stop the big videos so they don't keep playing hidden
-  lightbox.addEventListener('close', function () {
-    bigVideo.pause();
-    bigYouTube.replaceChildren(); // removing the YouTube player stops it
-  });
+  lightbox.addEventListener('close', stopBigVideos);
 }
